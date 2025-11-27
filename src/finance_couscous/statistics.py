@@ -148,7 +148,10 @@ def calculate_statistics(data: pd.DataFrame, symbol: str) -> SecurityStatistics:
 
     # Return calculations
     start_price = float(close_prices.iloc[0])
-    period_return = (current_price - start_price) / start_price
+    if start_price == 0:
+        period_return = 0.0
+    else:
+        period_return = (current_price - start_price) / start_price
     trading_days = len(data)
     years = trading_days / 252
     annualized_return = ((1 + period_return) ** (1 / years) - 1) if years > 0 else 0

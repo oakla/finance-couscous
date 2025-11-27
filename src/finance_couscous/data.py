@@ -69,8 +69,12 @@ def get_security_info(symbol: str) -> dict:
         symbol: The ASX stock symbol
 
     Returns:
-        Dictionary with security information (name, sector, etc.)
+        Dictionary with security information (name, sector, etc.),
+        or empty dict if the info cannot be retrieved.
     """
     ticker = get_asx_ticker(symbol)
-    stock = yf.Ticker(ticker)
-    return stock.info
+    try:
+        stock = yf.Ticker(ticker)
+        return stock.info
+    except Exception:
+        return {}

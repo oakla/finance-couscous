@@ -72,8 +72,12 @@ def display_statistics(
         console = Console()
 
     # Create the main table
+    # Symbol may or may not already have .AX suffix, ensure no double suffix
+    display_symbol = (
+        stats.symbol if stats.symbol.endswith(".AX") else f"{stats.symbol}.AX"
+    )
     table = Table(
-        title=f"📈 {stats.symbol}.AX Financial Statistics",
+        title=f"📈 {display_symbol} Financial Statistics",
         show_header=True,
         header_style="bold cyan",
     )
